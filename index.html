@@ -1,0 +1,113 @@
+<DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Info Search Engine</title>
+<style>
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f8f9fa;
+  margin: 0;
+  padding: 40px;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+}
+input {
+  width: 80%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #0078d7;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+button:hover {
+  background: #005fa3;
+}
+#results {
+  margin-top: 25px;
+  line-height: 1.6;
+}
+.result-item {
+  background: #f1f1f1;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-left: 4px solid #0078d7;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>School Info Search Engine Built by JSS3 Class <br>
+    Radhatul Quran Academy</h2>
+  <input type="text" id="search" placeholder="Search class, subject, or topic...">
+  <button onclick="search()">Search</button>
+
+  <div id="results"></div>
+</div>
+
+<script>
+const data = [
+  // JSS 1
+  {class: "JSS 1", subject: "Computer Studies", topic: "Introduction to Computer", content: "A computer is an electronic device that accepts data and processes it into useful information."},
+  {class: "JSS 1", subject: "Basic Science", topic: "Living and Non-living Things", content: "Living things have life and can grow, move, and reproduce."},
+  {class: "JSS 1", subject: "Social Studies", topic: "Family Types", content: "There are nuclear and extended families."},
+
+  // JSS 2
+  {class: "JSS 2", subject: "Mathematics", topic: "Fractions", content: "Fractions represent parts of a whole."},
+  {class: "JSS 2", subject: "English Language", topic: "Parts of Speech", content: "There are eight parts of speech including noun, verb, adjective, etc."},
+  {class: "JSS 2", subject: "Basic Technology", topic: "Safety Rules", content: "Safety rules help prevent accidents in the workshop."},
+
+  // JSS 3
+  {class: "JSS 3", subject: "Computer Studies", topic: "Search Engines", content: "A search engine helps users find information on the internet."},
+  {class: "JSS 3", subject: "Social Studies", topic: "Drug Abuse", content: "Drug abuse is the misuse of drugs for non-medical purposes."},
+  {class: "JSS 3", subject: "Civic Education", topic: "Democracy", content: "Democracy is a system of government where the people elect their leaders."}
+];
+
+function search() {
+  const query = document.getElementById('search').value.toLowerCase();
+  const results = data.filter(item =>
+    item.class.toLowerCase().includes(query) ||
+    item.subject.toLowerCase().includes(query) ||
+    item.topic.toLowerCase().includes(query)
+  );
+
+  let output = "";
+  if (results.length > 0) {
+    output = results.map(r => `
+      <div class="result-item">
+        <b>Class:</b> ${r.class}<br>
+        <b>Subject:</b> ${r.subject}<br>
+        <b>Topic:</b> ${r.topic}<br>
+        <b>Note:</b> ${r.content}
+      </div>
+    `).join('');
+  } else {
+    output = "<p>No results found. Try another keyword.</p>";
+  }
+
+  document.getElementById('results').innerHTML = output;
+}
+</script>
+
+</body>
+</html>
